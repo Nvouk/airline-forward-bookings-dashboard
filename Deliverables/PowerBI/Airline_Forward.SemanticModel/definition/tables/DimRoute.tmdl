@@ -1,0 +1,51 @@
+table DimRoute
+	lineageTag: 7e18432e-8d6b-4729-abca-c3ef5df3d09a
+
+	column Route
+		dataType: string
+		lineageTag: a5dc4d43-b515-4593-9353-3d5a7d944513
+		summarizeBy: none
+		sourceColumn: Route
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		lineageTag: 1394690f-0b1e-4ceb-bfe6-594a6726b592
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dom/Int
+		dataType: string
+		lineageTag: 5acf1ece-648e-4601-ac61-230400767356
+		summarizeBy: none
+		sourceColumn: Dom/Int
+
+		annotation SummarizationSetBy = Automatic
+
+	column Direction
+		dataType: string
+		lineageTag: 55b7efe9-0a0a-47c9-8522-cdd1818373c3
+		summarizeBy: none
+		sourceColumn: Direction
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimRoute = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "Dataset 1_Forward.xlsx"), null, true),
+				    Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"Route", "Market", "Dom/Int"}),
+				    Distinct = Table.Distinct(Selected),
+				    Direction = Table.AddColumn(Distinct, "Direction", each if Text.EndsWith([Route], "_out") then "Outbound" else "Inbound", type text),
+				    Typed = Table.TransformColumnTypes(Direction, {{"Route", type text}, {"Market", type text}, {"Dom/Int", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

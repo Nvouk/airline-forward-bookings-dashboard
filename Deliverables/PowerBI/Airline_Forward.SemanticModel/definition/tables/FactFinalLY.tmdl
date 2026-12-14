@@ -1,0 +1,73 @@
+table FactFinalLY
+	lineageTag: 2aabf8f6-c273-410a-8f71-5eb025e609ed
+
+	column Route
+		dataType: string
+		isHidden
+		lineageTag: b40b1368-f1b9-45e5-8d6d-b0aeefead745
+		summarizeBy: none
+		sourceColumn: Route
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		isHidden
+		lineageTag: 973b5723-f26e-47e6-9e45-14d7d98b1e68
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flights
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0f9dfeb6-dab0-4f07-a7ab-bc05468149df
+		summarizeBy: sum
+		sourceColumn: Flights
+
+		annotation SummarizationSetBy = Automatic
+
+	column Capacity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2535288b-4001-4118-b471-fd92772c855a
+		summarizeBy: sum
+		sourceColumn: Capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pax
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3c1dee9a-f31d-4e42-95c1-6620ed42c448
+		summarizeBy: sum
+		sourceColumn: Pax
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rev
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1d5e1f9e-6e2a-4d6a-ba0a-02d8a756ed96
+		summarizeBy: sum
+		sourceColumn: Rev
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactFinalLY = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "Dataset 4_Post.xlsx"), null, true),
+				    Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Removed = Table.RemoveColumns(Promoted, {"Dom/Int", "Market", "Year"}),
+				    Typed = Table.TransformColumnTypes(Removed, {
+				        {"Route", type text}, {"Month", type text},
+				        {"Flights", Int64.Type}, {"Capacity", Int64.Type}, {"Pax", Int64.Type}, {"Rev", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,329 @@
+table _Display
+	lineageTag: f6000e93-c7c1-5c80-816f-7ddb1d2f0343
+
+	measure 'Card Seats' = VAR _v = [Seats Y] RETURN IF ( ISBLANK ( _v ), "n/a", SWITCH ( TRUE (), ABS ( _v ) >= 1000000, FORMAT ( _v / 1000000, "0.00" ) & "M", ABS ( _v ) >= 10000, FORMAT ( _v / 1000, "0" ) & "k", FORMAT ( _v, "#,0" ) ) )
+		displayFolder: 8 Display
+		lineageTag: 39da95ad-db49-5296-a74b-9e828254e1c8
+
+	measure 'Chg Seats' = FORMAT ( [Seats YoY %], "+0.0%;-0.0%;0.0%" ) & " vs LY"
+		displayFolder: 8 Display
+		lineageTag: a992977c-0d1a-54c9-b58b-b941a27ed287
+
+	measure 'Note Seats' = "supply"
+		displayFolder: 8 Display
+		lineageTag: 2e6ae568-427b-5031-9d6a-088a96965bc9
+
+	measure 'Card Pax' = VAR _v = [OTB Pax Y] RETURN IF ( ISBLANK ( _v ), "n/a", SWITCH ( TRUE (), ABS ( _v ) >= 1000000, FORMAT ( _v / 1000000, "0.00" ) & "M", ABS ( _v ) >= 10000, FORMAT ( _v / 1000, "0" ) & "k", FORMAT ( _v, "#,0" ) ) )
+		displayFolder: 8 Display
+		lineageTag: 58fd6df2-9772-547d-8248-04d66160defa
+
+	measure 'Chg Pax' = FORMAT ( [OTB Pax YoY %], "+0.0%;-0.0%;0.0%" ) & " vs LY"
+		displayFolder: 8 Display
+		lineageTag: 5cfbe9a5-cf4a-5fc6-a570-23003653a9e8
+
+	measure 'Note Pax' = "LY " & (VAR _v = [OTB Pax LY] RETURN IF ( ISBLANK ( _v ), "n/a", SWITCH ( TRUE (), ABS ( _v ) >= 1000000, FORMAT ( _v / 1000000, "0.00" ) & "M", ABS ( _v ) >= 10000, FORMAT ( _v / 1000, "0" ) & "k", FORMAT ( _v, "#,0" ) ) ))
+		displayFolder: 8 Display
+		lineageTag: f1e8b1db-069c-585c-ba57-88e896ecedc2
+
+	measure 'Card Rev' = VAR _v = [OTB Rev Y] RETURN IF ( ISBLANK ( _v ), "n/a", "€" & SWITCH ( TRUE (), ABS ( _v ) >= 1000000, FORMAT ( _v / 1000000, "0.0" ) & "M", ABS ( _v ) >= 10000, FORMAT ( _v / 1000, "0" ) & "k", FORMAT ( _v, "#,0" ) ) )
+		displayFolder: 8 Display
+		lineageTag: 92c7f1c8-480c-57a7-8f59-3acedaf7d565
+
+	measure 'Chg Rev' = FORMAT ( [OTB Rev YoY %], "+0.0%;-0.0%;0.0%" ) & " vs LY"
+		displayFolder: 8 Display
+		lineageTag: 8128ec82-584a-59e0-a296-a12cdb47720f
+
+	measure 'Note Rev' = "net of taxes"
+		displayFolder: 8 Display
+		lineageTag: 744e9459-8036-5815-9045-e079d2af105b
+
+	measure 'Card LF' = FORMAT ( [OTB LF Y], "0.0%" )
+		displayFolder: 8 Display
+		lineageTag: c70d3ed2-eaf9-5157-b884-42d1f9ac38f6
+
+	measure 'Chg LF' = FORMAT ( [OTB LF Δ pp], "+0.0;-0.0;0.0" ) & " pp vs LY"
+		displayFolder: 8 Display
+		lineageTag: 63407d76-92cd-5870-915e-4a67e3063e93
+
+	measure 'Note LF' = "LY " & FORMAT ( [OTB LF LY], "0.0%" )
+		displayFolder: 8 Display
+		lineageTag: 39df0c10-dbe3-5ea4-9cbb-9d4bf4a33518
+
+	measure 'Card Yield' = "€" & FORMAT ( [Yield Y], "0.0" )
+		displayFolder: 8 Display
+		lineageTag: 9cc0b43b-9d6f-5db6-801b-dd349e2500a3
+
+	measure 'Chg Yield' = FORMAT ( [Yield YoY %], "+0.0%;-0.0%;0.0%" ) & " vs LY"
+		displayFolder: 8 Display
+		lineageTag: c03899b9-178e-5139-8c89-b111faccb8d1
+
+	measure 'Note Yield' = "LY €" & FORMAT ( [Yield LY], "0.0" )
+		displayFolder: 8 Display
+		lineageTag: 0042eb7d-19f3-59f6-92ad-2fa6ee92567d
+
+	measure 'Card Lead' = FORMAT ( DIVIDE ( [Lead now pax], 1000 ), "0.0" ) & "k"
+		displayFolder: 8 Display
+		lineageTag: d1d56c6d-f38e-5a48-b0ad-3fdf7e7c9391
+
+	measure 'Chg Lead' = FORMAT ( DIVIDE ( [Lead change 7d pax], 1000 ), "+0.0;-0.0;0.0" ) & "k" & " in 7 days"
+		displayFolder: 8 Display
+		lineageTag: fec9c533-4814-5e6f-a6ac-da9c676e0436
+
+	measure 'Note Lead' = "7d ago " & FORMAT ( DIVIDE ( [Lead 7d ago pax], 1000 ), "0.0" ) & "k"
+		displayFolder: 8 Display
+		lineageTag: 8356df62-4857-5368-81bc-a457f1ad342b
+
+	measure 'Card Pace' = FORMAT ( [Pace 7d YoY %], "+0.0%;-0.0%;0.0%" )
+		displayFolder: 8 Display
+		lineageTag: 301beebe-661d-50c9-b65b-057f3f23ae00
+
+	measure 'Chg Pace' = "30 days: " & FORMAT ( [Pace 30d YoY %], "+0.0%;-0.0%;0.0%" ) & ""
+		displayFolder: 8 Display
+		lineageTag: ebffa4db-b2d8-523c-b389-63160b084d73
+
+	measure 'Note Pace' = "pickup pax"
+		displayFolder: 8 Display
+		lineageTag: f18c7921-ae3a-59ef-b4b1-5533c54ad644
+
+	measure 'Card Proj' = VAR _v = [Proj Rev Y] RETURN IF ( ISBLANK ( _v ), "n/a", "€" & SWITCH ( TRUE (), ABS ( _v ) >= 1000000, FORMAT ( _v / 1000000, "0.0" ) & "M", ABS ( _v ) >= 10000, FORMAT ( _v / 1000, "0" ) & "k", FORMAT ( _v, "#,0" ) ) )
+		displayFolder: 8 Display
+		lineageTag: 30b73d62-00f9-52ea-bbc6-f8207b014506
+
+	measure 'Chg Proj' = FORMAT ( [Proj Rev vs LY %], "+0.0%;-0.0%;0.0%" ) & " vs LY"
+		displayFolder: 8 Display
+		lineageTag: b9ad9034-7fe0-54b6-86ab-e2b6347e115a
+
+	measure 'Note Proj' = FORMAT ( [Proj Rev 80% vs LY %], "+0.0%;-0.0%;0.0%" ) & " to " & FORMAT ( [Proj Rev 113.5% vs LY %], "+0.0%;-0.0%;0.0%" )
+		displayFolder: 8 Display
+		lineageTag: 6bb72c8b-2565-53a5-bfd2-19685be7044a
+
+	measure 'Col Pax' = IF ( ISBLANK ( [OTB Pax YoY %] ), "#6B7785", IF ( [OTB Pax YoY %] < 0, "#D64545", "#2E9E6B" ) )
+		displayFolder: 8 Display
+		lineageTag: d94ddbbe-de35-5e45-a9fa-d0d7bc0e7257
+
+	measure 'Col Rev' = IF ( ISBLANK ( [OTB Rev YoY %] ), "#6B7785", IF ( [OTB Rev YoY %] < 0, "#D64545", "#2E9E6B" ) )
+		displayFolder: 8 Display
+		lineageTag: f29a9115-bbdd-5380-b1dc-f919373381bc
+
+	measure 'Col LF' = IF ( ISBLANK ( [OTB LF Δ pp] ), "#6B7785", IF ( [OTB LF Δ pp] < 0, "#D64545", "#2E9E6B" ) )
+		displayFolder: 8 Display
+		lineageTag: a4170662-c64b-50b9-ad5b-b6ae462bc85f
+
+	measure 'Col Yield' = IF ( ISBLANK ( [Yield YoY %] ), "#6B7785", IF ( [Yield YoY %] < 0, "#D64545", "#2E9E6B" ) )
+		displayFolder: 8 Display
+		lineageTag: 0c9a853e-3bf7-5fad-95f2-c98a5985e8e0
+
+	measure 'Col Lead' = IF ( ISBLANK ( [Lead change 7d pax] ), "#6B7785", IF ( [Lead change 7d pax] < 0, "#D64545", "#2E9E6B" ) )
+		displayFolder: 8 Display
+		lineageTag: eda601c6-8dfd-5ce2-bfca-9f23e87fd66d
+
+	measure 'Label Pax YoY' = IF ( NOT ISBLANK ( [OTB Pax YoY %] ), FORMAT ( [OTB Pax YoY %], "+0%;-0%;0%" ) )
+		displayFolder: 8 Display
+		lineageTag: cb0d472a-b6bc-5276-9fd2-0cf14a5827a0
+
+	measure 'Month Signal' = IF ( NOT ISBLANK ( [Signal] ), "● " & SELECTEDVALUE ( DimMonth[Month] ) )
+		displayFolder: 8 Display
+		lineageTag: 1a9e54b7-8a40-5a3b-a847-8329e0fb5cb3
+
+	measure 'Red Months' =
+			VAR _t = FILTER ( VALUES ( DimMonth[Month] ), [Signal] = "Red" )
+			RETURN "OTB pax Y vs LY (bars) · OTB load factor (lines) · red months: "
+			    & IF ( COUNTROWS ( _t ) = 0, "none", CONCATENATEX ( _t, DimMonth[Month], ", ", DimMonth[Month] ) )
+		displayFolder: 8 Display
+		lineageTag: 9b7fc017-4429-5fdf-aa80-5bf5d443916d
+
+	measure 'Signal Filter' = IF ( NOT ISFILTERED ( DimSignal[Signal] ) || [Signal] IN VALUES ( DimSignal[Signal] ), 1, 0 )
+		formatString: 0
+		displayFolder: 8 Display
+		lineageTag: 09196eef-f41b-59cd-9b1b-65b29b23adba
+
+	measure White = "#FFFFFF"
+		displayFolder: 8 Display
+		lineageTag: 641a989e-4b73-5f6f-88e2-5714610eb8d8
+
+	measure 'Signal Dot' = IF ( NOT ISBLANK ( [Signal] ), "●" )
+		displayFolder: 8 Display
+		lineageTag: 1fdefe39-0fce-5a55-91e3-83b8b93a42aa
+
+	measure 'Watch Sort' = [Signal Rank] * 1000000 + [Lead change 7d pax]
+		formatString: 0
+		displayFolder: 8 Display
+		lineageTag: 9a159a8e-4aaf-5163-9e9d-709d25eb800e
+
+	measure 'Heat OTB Pax YoY' = IF ( [Signal Filter] = 1, ROUND ( [OTB Pax YoY %], 2 ) )
+		formatString: +0%;-0%;0%
+		displayFolder: 8 Display
+		lineageTag: ba838c26-d5c0-54d0-9504-48a2f1d21849
+
+	measure 'W Seats' = ROUND ( [Seats YoY %], 2 )
+		formatString: +0%;-0%;0%
+		displayFolder: 8 Display
+		lineageTag: fb0cb18a-2755-57c6-afef-97bfb70a0bdf
+
+	measure 'W Pax' = ROUND ( [OTB Pax YoY %], 2 )
+		formatString: +0%;-0%;0%
+		displayFolder: 8 Display
+		lineageTag: aa87ec2a-1e17-56b7-8449-08308c7f62e9
+
+	measure 'W Lead' = [Lead change 7d pax]
+		formatString: +#,0;-#,0;0
+		displayFolder: 8 Display
+		lineageTag: df8dabbb-3cb5-541d-92b7-e7de51e2d544
+
+	measure 'W Groups' = ROUND ( [Group Share OTB %], 2 )
+		formatString: 0%
+		displayFolder: 8 Display
+		lineageTag: 842b8476-d0ee-5bea-94dd-fe35ea7c459f
+
+	measure 'W Yield' = ROUND ( [Yield YoY %], 2 )
+		formatString: +0%;-0%;0%
+		displayFolder: 8 Display
+		lineageTag: 967959bc-1e39-5ebb-a5b7-dbb5ab21065a
+
+	measure 'W LF' = ROUND ( [OTB LF Δ pp], 1 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 8 Display
+		lineageTag: 9e89ebe0-8835-5007-b688-273320586128
+
+	measure 'W Pace7' = ROUND ( [Pace 7d YoY %], 2 )
+		formatString: +0%;-0%;0%
+		displayFolder: 8 Display
+		lineageTag: 5f529d5a-84af-5404-bfb3-db7617220441
+
+	measure 'W Pace30' = ROUND ( [Pace 30d YoY %], 2 )
+		formatString: +0%;-0%;0%
+		displayFolder: 8 Display
+		lineageTag: 0d914ddc-8206-5c18-a3c1-ac58f4e1eff3
+
+	measure 'W Proj' = ROUND ( [Proj Rev vs LY %], 2 )
+		formatString: +0%;-0%;0%
+		displayFolder: 8 Display
+		lineageTag: 140a313f-75e3-57e2-9179-d49d84d24094
+
+	measure 'Col Pace7' = IF ( ISBLANK ( [Pace 7d YoY %] ), "#6B7785", IF ( [Pace 7d YoY %] < 0, "#D64545", "#2E9E6B" ) )
+		displayFolder: 8 Display
+		lineageTag: e80cde09-debc-51dc-a17a-c97938642422
+
+	measure 'Col Pace30' = IF ( ISBLANK ( [Pace 30d YoY %] ), "#6B7785", IF ( [Pace 30d YoY %] < 0, "#D64545", "#2E9E6B" ) )
+		displayFolder: 8 Display
+		lineageTag: 6bcde044-1f19-5047-9b70-b48b99b516d8
+
+	measure 'Col Proj' = IF ( ISBLANK ( [Proj Rev vs LY %] ), "#6B7785", IF ( [Proj Rev vs LY %] < 0, "#D64545", "#2E9E6B" ) )
+		displayFolder: 8 Display
+		lineageTag: e3863011-5f83-519a-a4a0-bade6038e6e3
+
+	measure 'Col Groups' = IF ( [Group Share OTB %] > 0.3, "#D64545", "#1B2430" )
+		displayFolder: 8 Display
+		lineageTag: add314d8-8888-5ed9-a283-0cf3060e4eb7
+
+	measure 'Recommended Focus' =
+			IF (
+			    NOT ISBLANK ( [Signal] ),
+			    VAR _p7 = [Pace 7d YoY %]
+			    VAR _p30 = [Pace 30d YoY %]
+			    VAR _y = [Yield YoY %]
+			    RETURN
+			        SWITCH (
+			            TRUE (),
+			            _p30 >= 0 && _y < 0 && _p7 >= 0, "Raise fares first",
+			            _p30 >= 0 && _y < 0, "No more discounting; small tests",
+			            _p30 < 0 && _y >= 0 && _p7 < -0.2, "Diagnose 7-day drop first",
+			            _p30 < 0 && _y >= 0 && [Group Share OTB %] > 0.3, "Test price; check groups",
+			            _p30 < 0 && _y >= 0, "Test price",
+			            _p30 >= 0 && _y >= 0.03, "Protect; watch 7-day pace",
+			            _p30 >= 0 && _y >= 0, "Watch 7-day pace",
+			            "Fix: price and demand"
+			        )
+			)
+		displayFolder: 8 Display
+		lineageTag: 28b8086b-3a10-526c-9935-79f67c82674b
+
+	measure 'Pax axis max' = CALCULATE ( MAXX ( VALUES ( DimMonth[Month] ), MAX ( [OTB Pax Y], [OTB Pax LY] ) ), ALLSELECTED ( DimMonth ) ) * 1.25
+		formatString: 0
+		displayFolder: 8 Display
+		lineageTag: af480df9-2c55-59b5-8497-69a539231868
+
+	measure 'LF axis max' = CALCULATE ( MAXX ( VALUES ( DimMonth[Month] ), MAX ( [OTB LF Y], [OTB LF LY] ) ), ALLSELECTED ( DimMonth ) ) * 1.35
+		formatString: 0.00
+		displayFolder: 8 Display
+		lineageTag: 640c86d4-e057-58b0-99fa-1cdeb0224268
+
+	measure 'X min' = MIN ( -0.3, MINX ( ALLSELECTED ( DimRoute[Market] ), [Pace 30d YoY %] ) - 0.05 )
+		formatString: 0.00
+		displayFolder: 8 Display
+		lineageTag: 26636670-d999-5479-aaf6-e8241429f480
+
+	measure 'X max' = MAX ( 1, MAXX ( ALLSELECTED ( DimRoute[Market] ), [Pace 30d YoY %] ) + 0.1 )
+		formatString: 0.00
+		displayFolder: 8 Display
+		lineageTag: a9cc3c82-5db2-59b7-b9c8-25d7ef6678f0
+
+	measure 'Y min' = MIN ( -0.2, MINX ( ALLSELECTED ( DimRoute[Market] ), [Yield YoY %] ) - 0.03 )
+		formatString: 0.00
+		displayFolder: 8 Display
+		lineageTag: bcbcc0e3-ba9f-54aa-80d9-73aff25f4760
+
+	measure 'Y max' = MAX ( 0.2, MAXX ( ALLSELECTED ( DimRoute[Market] ), [Yield YoY %] ) + 0.03 )
+		formatString: 0.00
+		displayFolder: 8 Display
+		lineageTag: b6d21769-6da1-51e2-bb77-274f1a11bae5
+
+	measure 'Pace min' = MIN ( -0.6, MINX ( ALLSELECTED ( DimRoute[Market] ), MIN ( [Pace 7d YoY %], [Pace 30d YoY %] ) ) - 0.15 )
+		formatString: 0%
+		displayFolder: 8 Display
+		lineageTag: 2546b015-c72b-531e-8219-da9cf6aa54b0
+
+	measure 'Pace max' = MAX ( 1.1, MAXX ( ALLSELECTED ( DimRoute[Market] ), MAX ( [Pace 7d YoY %], [Pace 30d YoY %] ) ) + 0.2 )
+		formatString: 0%
+		displayFolder: 8 Display
+		lineageTag: cb7fdfb6-b466-5c27-a78f-dbda54383f90
+
+	measure '7d up' = VAR _v = ROUND ( [Pace 7d YoY %], 2 ) RETURN IF ( _v >= 0 && NOT ISBLANK ( [Pace 7d YoY %] ), _v )
+		formatString: +0%;-0%;0%
+		displayFolder: 8 Display
+		lineageTag: fb254adc-73b0-59ca-acc2-660c061e8d48
+
+	measure '7d down' = VAR _v = ROUND ( [Pace 7d YoY %], 2 ) RETURN IF ( _v < 0, _v )
+		formatString: +0%;-0%;0%
+		displayFolder: 8 Display
+		lineageTag: 03928519-8264-58c6-afe7-667e7ee53e40
+
+	measure '30d up' = VAR _v = ROUND ( [Pace 30d YoY %], 2 ) RETURN IF ( _v >= 0 && NOT ISBLANK ( [Pace 30d YoY %] ), _v )
+		formatString: +0%;-0%;0%
+		displayFolder: 8 Display
+		lineageTag: 7299093c-6529-5638-bcca-6affa48b85ab
+
+	measure '30d down' = VAR _v = ROUND ( [Pace 30d YoY %], 2 ) RETURN IF ( _v < 0, _v )
+		formatString: +0%;-0%;0%
+		displayFolder: 8 Display
+		lineageTag: fc83ccdf-561c-547c-90a4-2f8ea952aa79
+
+	measure 'Lead Int k' =
+			CALCULATE (
+			    SWITCH ( SELECTEDVALUE ( LeadPoint[PointSort] ), 1, [Lead 30d ago pax], 2, [Lead 7d ago pax], 3, [Lead now pax] ),
+			    KEEPFILTERS ( DimRoute[Dom/Int] = "Int" )
+			) / 1000
+		formatString: 0.0
+		displayFolder: 8 Display
+		lineageTag: 4893991d-8feb-5658-a233-8b1b17340d9e
+
+	measure 'Lead Dom k' =
+			CALCULATE (
+			    SWITCH ( SELECTEDVALUE ( LeadPoint[PointSort] ), 1, [Lead 30d ago pax], 2, [Lead 7d ago pax], 3, [Lead now pax] ),
+			    KEEPFILTERS ( DimRoute[Dom/Int] = "Dom" )
+			) / 1000
+		formatString: 0.0
+		displayFolder: 8 Display
+		lineageTag: 1c9b6bc9-177a-5fb3-a209-10baed8827b7
+
+	partition _Display = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Dummy = text], {}),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Dummy"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

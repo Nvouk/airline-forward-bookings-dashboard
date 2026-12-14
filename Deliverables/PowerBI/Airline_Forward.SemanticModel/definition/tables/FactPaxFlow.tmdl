@@ -1,0 +1,72 @@
+table FactPaxFlow
+	lineageTag: 46eb34a3-fa6e-4d1f-b72a-5e30b6dd84be
+
+	column Route
+		dataType: string
+		isHidden
+		lineageTag: 0ecd72dd-fb6d-4ec9-b638-5f97cbb589ff
+		summarizeBy: none
+		sourceColumn: Route
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pax Flow'
+		dataType: string
+		isHidden
+		lineageTag: 150c7118-6b00-4e14-8e0e-47f81e043ea9
+		summarizeBy: none
+		sourceColumn: Pax Flow
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: 12d93994-1fc3-4547-ada8-07b063f4fc74
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		isHidden
+		lineageTag: e72390c5-f944-43de-a1d6-379cfeb6d417
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pax
+		dataType: int64
+		formatString: #,0
+		lineageTag: 781671cb-082b-414c-9ef5-480284fe58c9
+		summarizeBy: sum
+		sourceColumn: Pax
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rev
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 621e2eaa-7e29-4f3d-9b63-410bd3800150
+		summarizeBy: sum
+		sourceColumn: Rev
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactPaxFlow = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "Dataset 2_Pax flows.xlsx"), null, true),
+				    Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"Route", "Pax Flow", "Year", "Month", "Pax", "Rev"}),
+				    Typed = Table.TransformColumnTypes(Selected, {
+				        {"Route", type text}, {"Pax Flow", type text}, {"Year", type text}, {"Month", type text},
+				        {"Pax", Int64.Type}, {"Rev", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

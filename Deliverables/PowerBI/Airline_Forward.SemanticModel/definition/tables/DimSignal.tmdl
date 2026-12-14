@@ -1,0 +1,31 @@
+table DimSignal
+	lineageTag: 174b649d-d4be-592f-a3c6-30e3c8689fea
+
+	column Signal
+		dataType: string
+		lineageTag: d0f01380-2832-5baa-b151-083bf8241b20
+		summarizeBy: none
+		sourceColumn: Signal
+		sortByColumn: SignalSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column SignalSort
+		dataType: int64
+		isHidden
+		lineageTag: d58de05a-bae3-50a7-a4f1-4f1d15f50794
+		summarizeBy: none
+		sourceColumn: SignalSort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSignal = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Signal = text, SignalSort = Int64.Type], {{"Red", 1}, {"Amber", 2}, {"Green", 3}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

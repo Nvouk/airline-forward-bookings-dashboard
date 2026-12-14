@@ -1,0 +1,1210 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "table_measures.signal_rank": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Signal Rank"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.seats_yoy_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Seats YoY %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.otb_pax_yoy_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "OTB Pax YoY %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.lead_change_7d_pax": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Lead change 7d pax"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.group_share_otb_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Group Share OTB %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.yield_yoy_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Yield YoY %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.pace_7d_yoy_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Pace 7d YoY %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.pace_30d_yoy_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Pace 30d YoY %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.lead_30d_ago_pax": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Lead 30d ago pax"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.lead_7d_ago_pax": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Lead 7d ago pax"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.lead_now_pax": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Lead now pax"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.other_pax_otb_y": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Other Pax OTB Y"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.group_pax_otb_y": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Group Pax OTB Y"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.connected_share_ly_final_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Connected Share LY Final %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.connected_share_y_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Connected Share Y %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.proj_rev_80_vs_ly_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Proj Rev 80% vs LY %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.proj_rev_94_vs_ly_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Proj Rev 94% vs LY %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.proj_rev_vs_ly_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Proj Rev vs LY %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.proj_rev_113_5_vs_ly_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Proj Rev 113.5% vs LY %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.proj_pax_vs_ly_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Proj Pax vs LY %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.proj_lf_y": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Proj LF Y"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_display.card_pax": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "Card Pax"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pax on the books": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.card_pace": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "Card Pace"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Booking pace (7 days YoY)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.signal_dot": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "Signal Dot"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Signal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Sig.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.w_seats": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "W Seats"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Seats": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.w_pax": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "W Pax"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "OTB pax": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.w_lead": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "W Lead"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Lead 7d Δ": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.w_groups": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "W Groups"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Groups %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.w_yield": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "W Yield"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yield": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.w_lf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "W LF"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "LF Δpp": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.w_pace7": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "W Pace7"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pace 7d": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.w_pace30": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "W Pace30"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pace 30d": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.w_proj": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "W Proj"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Proj. rev": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Proj rev": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.recommended_focus": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "Recommended Focus"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Recommended focus": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.watch_sort": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "Watch Sort"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_display.card_lead": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "Card Lead"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Lead vs LY (pax)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.card_proj": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "Card Proj"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Projected revenue (base)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.card_rev": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "Card Rev"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Revenue on the books": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.lead_int_k": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "Lead Int k"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "International": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.lead_dom_k": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "Lead Dom k"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Domestic": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.card_lf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "Card LF"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "OTB load factor": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.card_seats": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "Card Seats"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Seats (capacity)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display.card_yield": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display",
+			          "ConceptualProperty": "Card Yield"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yield (rev / pax)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimroute.market": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimRoute",
+			          "ConceptualProperty": "Market"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Market": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.otb_pax_ly": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "OTB Pax LY"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "OTB LY (same date)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.otb_pax_y": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "OTB Pax Y"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "OTB Y": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.otb_lf_y": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "OTB LF Y"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "OTB LF Y": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.otb_lf_ly": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "OTB LF LY"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "OTB LF LY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimroute.route": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimRoute",
+			          "ConceptualProperty": "Route"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Route": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.card_pyield": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Card PYield"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "30d pickup yield": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.conn_link": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Conn link"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_display2.conn_ly": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Conn LY"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "LY final": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.conn_y": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Conn Y"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Y on the books": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.w_projpax": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "W ProjPax"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Proj pax": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.w_projlf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "W ProjLF"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Proj LF": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.route_sort": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Route Sort"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_display2.card_mat": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Card Mat"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Booking maturity (LY)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.card_grp": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Card Grp"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Group bookings": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.card_be": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Card BE"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Break-even pickup": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.card_plf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Card PLF"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Projected load factor": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.card_vol": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Card Vol"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "of which volume": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.card_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Card Price"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "of which price / mix": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.other_k": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Other k"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Other bookings": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.groups_k": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Groups k"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Group bookings": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.label_room": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Label room"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_display2.card_revchg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "Card RevChg"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Revenue change vs LY": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.r_link": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "R link"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_display2.r_80": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "R 80"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "pickup 80% of base": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.r_94": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "R 94"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "94% (7-day pace)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.r_113": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "R 113"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "113.5% (30-day pace)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_display2.r_base": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Display2",
+			          "ConceptualProperty": "R base"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "base": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

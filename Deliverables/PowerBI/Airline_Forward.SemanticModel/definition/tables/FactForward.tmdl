@@ -1,0 +1,121 @@
+table FactForward
+	lineageTag: c01ef2b4-74e8-431d-af5e-7381ccef51e6
+
+	column Route
+		dataType: string
+		isHidden
+		lineageTag: a99ccb36-6267-47c5-a05e-e7d4ce2e5c3a
+		summarizeBy: none
+		sourceColumn: Route
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: 4fcbd96e-25fd-4ac4-beca-8fec6a370b0a
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		isHidden
+		lineageTag: 3afa67ab-5960-4ded-a1c3-49c6013f689d
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flights
+		dataType: int64
+		formatString: #,0
+		lineageTag: 646e0fa8-8616-4cc6-9829-8c4e745dadf7
+		summarizeBy: sum
+		sourceColumn: Flights
+
+		annotation SummarizationSetBy = Automatic
+
+	column Capacity
+		dataType: int64
+		formatString: #,0
+		lineageTag: d97976c6-0342-4b62-9387-e5188ef0fb10
+		summarizeBy: sum
+		sourceColumn: Capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pax
+		dataType: int64
+		formatString: #,0
+		lineageTag: 869346af-b977-4b01-a319-726f1d2ab114
+		summarizeBy: sum
+		sourceColumn: Pax
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rev
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a46b471f-179f-4894-9ef2-d71c617a4e67
+		summarizeBy: sum
+		sourceColumn: Rev
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last_7_days_Pax
+		dataType: int64
+		formatString: #,0
+		lineageTag: 043ddc72-2ddd-49f9-9790-bea272268d94
+		summarizeBy: sum
+		sourceColumn: Last_7_days_Pax
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last_7_days_Rev
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 797b368b-cb6a-4921-a879-20a8fff8fa3a
+		summarizeBy: sum
+		sourceColumn: Last_7_days_Rev
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last_30_days_Pax
+		dataType: int64
+		formatString: #,0
+		lineageTag: c44a3ca9-fa22-4239-b9f4-74c60170add5
+		summarizeBy: sum
+		sourceColumn: Last_30_days_Pax
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last_30_days_Rev
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3a8c0df9-7ad3-4ba5-9c6b-f7e269883161
+		summarizeBy: sum
+		sourceColumn: Last_30_days_Rev
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactForward = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "Dataset 1_Forward.xlsx"), null, true),
+				    Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    // DS1 column holds 30-day REVENUE (mislabelled "RevPax" in source)
+				    Renamed = Table.RenameColumns(Promoted, {{"Last_30_days_RevPax", "Last_30_days_Rev"}}),
+				    Removed = Table.RemoveColumns(Renamed, {"Dom/Int", "Market"}),
+				    Typed = Table.TransformColumnTypes(Removed, {
+				        {"Route", type text}, {"Year", type text}, {"Month", type text},
+				        {"Flights", Int64.Type}, {"Capacity", Int64.Type}, {"Pax", Int64.Type}, {"Rev", type number},
+				        {"Last_7_days_Pax", Int64.Type}, {"Last_7_days_Rev", type number},
+				        {"Last_30_days_Pax", Int64.Type}, {"Last_30_days_Rev", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

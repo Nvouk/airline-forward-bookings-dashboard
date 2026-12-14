@@ -1,0 +1,31 @@
+table LeadPoint
+	lineageTag: 187b1561-f512-5cc2-8fcd-f270040c88a1
+
+	column Point
+		dataType: string
+		lineageTag: abe9bc28-f027-5c01-9cf3-46e45b8896ed
+		summarizeBy: none
+		sourceColumn: Point
+		sortByColumn: PointSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column PointSort
+		dataType: int64
+		isHidden
+		lineageTag: 3a7bda15-a037-5221-9c78-24d5088404a8
+		summarizeBy: none
+		sourceColumn: PointSort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LeadPoint = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Point = text, PointSort = Int64.Type], {{"30 days ago", 1}, {"7 days ago", 2}, {"Now", 3}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

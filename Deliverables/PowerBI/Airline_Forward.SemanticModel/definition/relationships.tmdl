@@ -1,0 +1,44 @@
+relationship b0a3ac85-c4c8-41ec-ad4c-9cd7997330ff
+	fromColumn: FactForward.Route
+	toColumn: DimRoute.Route
+
+relationship 950a56c4-90f6-438b-8d1d-409023e9776b
+	fromColumn: FactForward.Month
+	toColumn: DimMonth.Month
+
+relationship 60b6f272-a586-4879-ab54-f4c42921bc31
+	fromColumn: FactFinalLY.Route
+	toColumn: DimRoute.Route
+
+relationship 76fb62c2-e622-4b8b-bc35-313127b34ea0
+	fromColumn: FactFinalLY.Month
+	toColumn: DimMonth.Month
+
+relationship 8863b53c-e58f-4319-9bb0-19e5585d4769
+	fromColumn: FactPaxFlow.Route
+	toColumn: DimRoute.Route
+
+relationship 46b21d10-dd48-4ca8-8a92-4d6fe585e99b
+	fromColumn: FactPaxFlow.Month
+	toColumn: DimMonth.Month
+
+relationship ef705d92-bbc8-409b-b25c-f98e45431df3
+	fromColumn: FactPaxFlow.'Pax Flow'
+	toColumn: DimPaxFlow.'Pax Flow'
+
+relationship 3be2ffb2-e503-4ac1-91c4-f9fafadee3be
+	fromColumn: FactClassBookings.Route
+	toColumn: DimRoute.Route
+
+relationship 12760ec9-8a1c-4002-80a8-3880b1ee5db8
+	fromColumn: FactClassBookings.Month
+	toColumn: DimMonth.Month
+
+relationship 37d1f422-7479-46eb-ae45-13a4c9782bde
+	fromColumn: FactClassBookings.'Pax Flow'
+	toColumn: DimPaxFlow.'Pax Flow'
+
+relationship 8d04cc8f-2d9f-433a-b557-8a64a1562bcf
+	fromColumn: FactClassBookings.Class
+	toColumn: DimClass.Class
+

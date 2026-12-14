@@ -1,0 +1,5 @@
+expression DataFolder = "C:\path\to\airline-forward-bookings-dashboard\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6ce4eb99-e2e3-4ea1-9bd5-2a6890263845
+
+	annotation PBI_ResultType = Text
+

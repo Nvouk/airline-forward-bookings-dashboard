@@ -1,0 +1,47 @@
+table MixRow
+	lineageTag: 30255ffb-f37f-51a4-9bb1-1ce19cebc181
+
+	column Row
+		dataType: string
+		lineageTag: a6a6224c-30fa-5b74-8f6e-d21339a257d5
+		summarizeBy: none
+		sourceColumn: Row
+		sortByColumn: RowSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column RowSort
+		dataType: int64
+		isHidden
+		lineageTag: 0b6daec8-11ee-567d-b307-e49471f3786b
+		summarizeBy: none
+		sourceColumn: RowSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 7cd50dd1-6f76-55bd-8311-624dab4bfc1d
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		lineageTag: f6ef49ab-0a0a-5496-aca6-01555b7fd610
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MixRow = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Row = text, RowSort = Int64.Type, Segment = text, Period = text], {{"Total · LY final", 1, "T", "LY"}, {"Total · Y so far", 2, "T", "Y"}, {"Domestic · LY final", 3, "Dom", "LY"}, {"Domestic · Y so far", 4, "Dom", "Y"}, {"International · LY final", 5, "Int", "LY"}, {"International · Y so far", 6, "Int", "Y"}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

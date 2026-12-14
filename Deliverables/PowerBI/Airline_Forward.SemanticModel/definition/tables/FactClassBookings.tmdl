@@ -1,0 +1,74 @@
+table FactClassBookings
+	lineageTag: a5dc7ea8-beed-43f8-ac40-6b0e676c2ecd
+
+	column Route
+		dataType: string
+		isHidden
+		lineageTag: 80ea1188-467b-4924-82f4-cd39afccb9b5
+		summarizeBy: none
+		sourceColumn: Route
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pax Flow'
+		dataType: string
+		isHidden
+		lineageTag: 7608825e-2a28-476d-bffb-622cf0a9c0c5
+		summarizeBy: none
+		sourceColumn: Pax Flow
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: 179404f5-88d8-457d-a220-9a355e3071c3
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		isHidden
+		lineageTag: 17372ae9-b481-435a-afbc-316b03045e51
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Class
+		dataType: string
+		isHidden
+		lineageTag: a4462b13-c4a0-4c5c-9b0b-34be1e0dd1b6
+		summarizeBy: none
+		sourceColumn: Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pax
+		dataType: int64
+		formatString: #,0
+		lineageTag: 04b3ae9e-bd8b-4d16-ac7e-165e76b8ca25
+		summarizeBy: sum
+		sourceColumn: Pax
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactClassBookings = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "Dataset 3_Bookings per class.xlsx"), null, true),
+				    Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"Route", "Pax Flow", "Year", "Month", "Class", "Pax"}),
+				    // conform DS3 pax-flow labels to DS2 codes
+				    FlowMap = [#"Dom Dir" = "D", #"Dom-Dom" = "DD", #"Dom-Int" = "DI", #"Int-Dom" = "ID", #"Int Dir" = "I", #"Int-Int" = "II"],
+				    Mapped = Table.TransformColumns(Selected, {{"Pax Flow", each Record.FieldOrDefault(FlowMap, _, _), type text}}),
+				    Typed = Table.TransformColumnTypes(Mapped, {
+				        {"Route", type text}, {"Year", type text}, {"Month", type text}, {"Class", type text}, {"Pax", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

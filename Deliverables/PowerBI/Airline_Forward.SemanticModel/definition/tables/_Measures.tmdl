@@ -1,0 +1,440 @@
+table _Measures
+	lineageTag: 17378622-4f6c-4e15-a135-c0e32c49adf8
+
+	/// Scheduled seats, year Y
+	measure 'Seats Y' = CALCULATE ( SUM ( FactForward[Capacity] ), FactForward[Year] = "Y" )
+		formatString: #,0
+		displayFolder: 1 Supply
+		lineageTag: 2ad8b8c2-97b5-4dcc-8041-1561610568bb
+
+	/// Scheduled seats, year Y-1
+	measure 'Seats LY' = CALCULATE ( SUM ( FactForward[Capacity] ), FactForward[Year] = "Y-1" )
+		formatString: #,0
+		displayFolder: 1 Supply
+		lineageTag: 2c542180-3643-49d9-a006-5def8daf08b0
+
+	/// Capacity change vs LY
+	measure 'Seats YoY %' = DIVIDE ( [Seats Y] - [Seats LY], [Seats LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Supply
+		lineageTag: 61c2178e-d3b6-49bf-8e3e-04ac5f32d86d
+
+	measure 'Flights Y' = CALCULATE ( SUM ( FactForward[Flights] ), FactForward[Year] = "Y" )
+		formatString: #,0
+		displayFolder: 1 Supply
+		lineageTag: a7269cdb-34ac-48b1-b280-14f5334d8bda
+
+	measure 'Flights LY' = CALCULATE ( SUM ( FactForward[Flights] ), FactForward[Year] = "Y-1" )
+		formatString: #,0
+		displayFolder: 1 Supply
+		lineageTag: 51d0df77-4630-40c2-9355-e3931c31b7bc
+
+	/// Passengers on the books, Y (at reporting date)
+	measure 'OTB Pax Y' = CALCULATE ( SUM ( FactForward[Pax] ), FactForward[Year] = "Y" )
+		formatString: #,0
+		displayFolder: 2 Demand
+		lineageTag: 9e3cc884-89fa-41b7-b1df-47e1861e1f1f
+
+	/// Passengers on the books LY at the same reporting date
+	measure 'OTB Pax LY' = CALCULATE ( SUM ( FactForward[Pax] ), FactForward[Year] = "Y-1" )
+		formatString: #,0
+		displayFolder: 2 Demand
+		lineageTag: c531f6cc-a3d8-4d95-ad1b-15906e054e4c
+
+	measure 'OTB Pax YoY %' = DIVIDE ( [OTB Pax Y] - [OTB Pax LY], [OTB Pax LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Demand
+		lineageTag: d6907209-115d-43b5-9197-f54de84dfeb6
+
+	/// Net revenue on the books, Y
+	measure 'OTB Rev Y' = CALCULATE ( SUM ( FactForward[Rev] ), FactForward[Year] = "Y" )
+		formatString: €#,0
+		displayFolder: 2 Demand
+		lineageTag: 1dec6137-ac72-45e8-a89a-dcc9957690b7
+
+	measure 'OTB Rev LY' = CALCULATE ( SUM ( FactForward[Rev] ), FactForward[Year] = "Y-1" )
+		formatString: €#,0
+		displayFolder: 2 Demand
+		lineageTag: 1218e4a1-869d-44cb-8d74-103c3ab49700
+
+	measure 'OTB Rev YoY %' = DIVIDE ( [OTB Rev Y] - [OTB Rev LY], [OTB Rev LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Demand
+		lineageTag: 7b56b1cc-d443-4104-ba89-29334ef3365c
+
+	/// Load factor on the books
+	measure 'OTB LF Y' = DIVIDE ( [OTB Pax Y], [Seats Y] )
+		formatString: 0.0%
+		displayFolder: 2 Demand
+		lineageTag: 3b0dd07e-a32b-4003-8f90-429aedb86798
+
+	measure 'OTB LF LY' = DIVIDE ( [OTB Pax LY], [Seats LY] )
+		formatString: 0.0%
+		displayFolder: 2 Demand
+		lineageTag: 58cf8065-27f8-4d6f-a5ca-5bc00b2eeda7
+
+	/// Change in OTB load factor, percentage points
+	measure 'OTB LF Δ pp' = ( [OTB LF Y] - [OTB LF LY] ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 2 Demand
+		lineageTag: f315a572-58b8-4b9e-a673-250a5dcaa407
+
+	/// Demand growth minus supply growth
+	measure 'Gap Pax vs Seats pp' = ( [OTB Pax YoY %] - [Seats YoY %] ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 2 Demand
+		lineageTag: c899e967-0716-44da-9d94-c7d3424494b4
+
+	/// Average fare per passenger on the books (no distance data)
+	measure 'Yield Y' = DIVIDE ( [OTB Rev Y], [OTB Pax Y] )
+		formatString: €#,0.0
+		displayFolder: 3 Price
+		lineageTag: ee8315d8-2f46-4ae4-a3ea-ff1cde842bca
+
+	measure 'Yield LY' = DIVIDE ( [OTB Rev LY], [OTB Pax LY] )
+		formatString: €#,0.0
+		displayFolder: 3 Price
+		lineageTag: 412da3c9-543e-49b8-88a5-3837a2952173
+
+	measure 'Yield YoY %' = DIVIDE ( [Yield Y] - [Yield LY], [Yield LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Price
+		lineageTag: 7acc1707-5006-488a-8881-07d5e4f7f81d
+
+	/// RASK proxy (per seat, not per km)
+	measure 'Rev per Seat Y' = DIVIDE ( [OTB Rev Y], [Seats Y] )
+		formatString: €#,0.00
+		displayFolder: 3 Price
+		lineageTag: c9340d95-eaac-4c17-9974-42690d5b6ea8
+
+	measure 'Rev per Seat LY' = DIVIDE ( [OTB Rev LY], [Seats LY] )
+		formatString: €#,0.00
+		displayFolder: 3 Price
+		lineageTag: ece4135a-61fd-41fd-9298-bd3f214cc5a5
+
+	measure 'Rev per Seat YoY %' = DIVIDE ( [Rev per Seat Y] - [Rev per Seat LY], [Rev per Seat LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Price
+		lineageTag: 020dc630-50d8-45eb-b8f1-90227ed46917
+
+	measure 'Rev change' = [OTB Rev Y] - [OTB Rev LY]
+		formatString: €#,0
+		displayFolder: 3 Price
+		lineageTag: 114ea3ed-c5de-4a40-81ff-a2966ae0e11b
+
+	/// Extra passengers valued at LY yield
+	measure 'Rev change: volume' = ( [OTB Pax Y] - [OTB Pax LY] ) * [Yield LY]
+		formatString: €#,0
+		displayFolder: 3 Price
+		lineageTag: 3e31bc47-3c00-41e5-823e-516c6f9f3782
+
+	/// Yield (price or mix) effect
+	measure 'Rev change: price' = [Rev change] - [Rev change: volume]
+		formatString: €#,0
+		displayFolder: 3 Price
+		lineageTag: 1b614e28-efb0-4b5b-9e92-f4d02276a780
+
+	measure 'Pickup 7d Pax Y' = CALCULATE ( SUM ( FactForward[Last_7_days_Pax] ), FactForward[Year] = "Y" )
+		formatString: #,0
+		displayFolder: 4 Momentum
+		lineageTag: 9dc7097b-d704-4fea-a6ec-5a8d0ea0dcd3
+
+	measure 'Pickup 7d Pax LY' = CALCULATE ( SUM ( FactForward[Last_7_days_Pax] ), FactForward[Year] = "Y-1" )
+		formatString: #,0
+		displayFolder: 4 Momentum
+		lineageTag: 8c890660-d0b4-4fd5-841c-63423a18b60a
+
+	/// Bookings taken in the last 7 days vs same window LY
+	measure 'Pace 7d YoY %' = DIVIDE ( [Pickup 7d Pax Y] - [Pickup 7d Pax LY], [Pickup 7d Pax LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 4 Momentum
+		lineageTag: fd1a63e3-62fa-4659-8a11-563688af47a8
+
+	measure 'Pickup 30d Pax Y' = CALCULATE ( SUM ( FactForward[Last_30_days_Pax] ), FactForward[Year] = "Y" )
+		formatString: #,0
+		displayFolder: 4 Momentum
+		lineageTag: 5dd33414-5e29-4ba4-a0d5-544e4a0da041
+
+	measure 'Pickup 30d Pax LY' = CALCULATE ( SUM ( FactForward[Last_30_days_Pax] ), FactForward[Year] = "Y-1" )
+		formatString: #,0
+		displayFolder: 4 Momentum
+		lineageTag: 428acf5b-d6a9-41a3-b9c4-2dd5ee98ff32
+
+	/// Bookings taken in the last 30 days vs same window LY
+	measure 'Pace 30d YoY %' = DIVIDE ( [Pickup 30d Pax Y] - [Pickup 30d Pax LY], [Pickup 30d Pax LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 4 Momentum
+		lineageTag: 6b1ca404-4584-4656-8522-24bdc569d77e
+
+	/// Pickup between 8 and 30 days ago vs same window LY
+	measure 'Pace d8-30 YoY %' = DIVIDE ( ( [Pickup 30d Pax Y] - [Pickup 7d Pax Y] ) - ( [Pickup 30d Pax LY] - [Pickup 7d Pax LY] ), [Pickup 30d Pax LY] - [Pickup 7d Pax LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 4 Momentum
+		lineageTag: 61844651-88ed-4f23-9863-cdb65a516b6c
+
+	/// Passenger lead over LY at the reporting date
+	measure 'Lead now pax' = [OTB Pax Y] - [OTB Pax LY]
+		formatString: +#,0;-#,0;0
+		displayFolder: 4 Momentum
+		lineageTag: f178908b-9617-4f7f-bb23-0ead77efed9f
+
+	/// Lead a week ago; assumes pickup is net of cancellations
+	measure 'Lead 7d ago pax' = ( [OTB Pax Y] - [Pickup 7d Pax Y] ) - ( [OTB Pax LY] - [Pickup 7d Pax LY] )
+		formatString: +#,0;-#,0;0
+		displayFolder: 4 Momentum
+		lineageTag: 714d88a9-ee98-4e29-9450-e3136a64cd41
+
+	/// Lead 30 days ago; assumes pickup is net of cancellations
+	measure 'Lead 30d ago pax' = ( [OTB Pax Y] - [Pickup 30d Pax Y] ) - ( [OTB Pax LY] - [Pickup 30d Pax LY] )
+		formatString: +#,0;-#,0;0
+		displayFolder: 4 Momentum
+		lineageTag: 1a78ea88-4813-48ab-954d-8b9f1bdcaf6d
+
+	/// Change of the lead in the last 7 days
+	measure 'Lead change 7d pax' = [Lead now pax] - [Lead 7d ago pax]
+		formatString: +#,0;-#,0;0
+		displayFolder: 4 Momentum
+		lineageTag: d2339c43-6380-47a5-94a9-5cb87203eb33
+
+	/// Average fare of the most recent bookings
+	measure 'Pickup Yield 30d Y' = DIVIDE ( CALCULATE ( SUM ( FactForward[Last_30_days_Rev] ), FactForward[Year] = "Y" ), [Pickup 30d Pax Y] )
+		formatString: €#,0.0
+		displayFolder: 4 Momentum
+		lineageTag: 376719b6-7818-4aa5-bbc1-09643689bcec
+
+	measure 'Pickup Yield 30d LY' = DIVIDE ( CALCULATE ( SUM ( FactForward[Last_30_days_Rev] ), FactForward[Year] = "Y-1" ), [Pickup 30d Pax LY] )
+		formatString: €#,0.0
+		displayFolder: 4 Momentum
+		lineageTag: 7e12d7fc-17cc-4aa0-bd1c-967d10584cd1
+
+	measure 'Pickup Yield 30d YoY %' = DIVIDE ( [Pickup Yield 30d Y] - [Pickup Yield 30d LY], [Pickup Yield 30d LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 4 Momentum
+		lineageTag: 6f512071-164d-4426-ab4a-2fa7fdc91820
+
+	measure 'Group Pax OTB Y' = CALCULATE ( SUM ( FactClassBookings[Pax] ), FactClassBookings[Year] = "Y", DimClass[Class Category] = "Groups" )
+		formatString: #,0
+		displayFolder: 5 Quality
+		lineageTag: 4db39520-7d20-4068-ba56-02d106889dec
+
+	measure 'Group Pax Final LY' = CALCULATE ( SUM ( FactClassBookings[Pax] ), FactClassBookings[Year] = "Y-1", DimClass[Class Category] = "Groups" )
+		formatString: #,0
+		displayFolder: 5 Quality
+		lineageTag: 2f70dfd7-d822-4401-b633-7c80637de2d3
+
+	/// Exposure: share of Y bookings that are groups. Not comparable with LY
+	measure 'Group Share OTB %' = DIVIDE ( [Group Pax OTB Y], [OTB Pax Y] )
+		formatString: 0.0%
+		displayFolder: 5 Quality
+		lineageTag: 3ae3c3ec-dbf0-4dc6-a008-fe8b81b60aeb
+
+	/// Y group bookings as % of groups LY actually flew. Above 100% means already exceeded, subject to attrition
+	measure 'Groups Booked vs LY Final %' = DIVIDE ( [Group Pax OTB Y], [Group Pax Final LY] )
+		formatString: 0%
+		displayFolder: 5 Quality
+		lineageTag: 6a500cf8-3a7e-4c3c-be86-a42c658cff16
+
+	/// Y bookings other than groups. Level only: no LY equivalent at this date
+	measure 'Other Pax OTB Y' = [OTB Pax Y] - [Group Pax OTB Y]
+		formatString: #,0
+		displayFolder: 5 Quality
+		lineageTag: 69cbd863-d609-4700-81d7-e4303b9dd51d
+
+	measure 'Class Pax' = SUM ( FactClassBookings[Pax] )
+		formatString: #,0
+		displayFolder: 5 Quality
+		lineageTag: 0d87172d-5072-444c-bf88-1808ce1b209f
+
+	measure 'Connected Share Y %' = DIVIDE ( CALCULATE ( SUM ( FactPaxFlow[Pax] ), FactPaxFlow[Year] = "Y", DimPaxFlow[Pax Type] = "Connected" ), CALCULATE ( SUM ( FactPaxFlow[Pax] ), FactPaxFlow[Year] = "Y", ALL ( DimPaxFlow ) ) )
+		formatString: 0.0%
+		displayFolder: 5 Quality
+		lineageTag: 4d601568-6692-4e2f-95ec-766ddb0ebe7d
+
+	measure 'Connected Share LY Final %' = DIVIDE ( CALCULATE ( SUM ( FactPaxFlow[Pax] ), FactPaxFlow[Year] = "Y-1", DimPaxFlow[Pax Type] = "Connected" ), CALCULATE ( SUM ( FactPaxFlow[Pax] ), FactPaxFlow[Year] = "Y-1", ALL ( DimPaxFlow ) ) )
+		formatString: 0.0%
+		displayFolder: 5 Quality
+		lineageTag: 19872525-5987-4039-b584-b00054293568
+
+	/// LY flown passengers
+	measure 'Final Pax LY' = SUM ( FactFinalLY[Pax] )
+		formatString: #,0
+		displayFolder: 6 Outlook
+		lineageTag: 552228a9-17b4-4999-977b-5eaf7a24b72e
+
+	measure 'Final Rev LY' = SUM ( FactFinalLY[Rev] )
+		formatString: €#,0
+		displayFolder: 6 Outlook
+		lineageTag: 6d77ced5-dbec-4933-aa8c-b43de6f47af2
+
+	measure 'Final LF LY' = DIVIDE ( [Final Pax LY], SUM ( FactFinalLY[Capacity] ) )
+		formatString: 0.0%
+		displayFolder: 6 Outlook
+		lineageTag: 98fc25e8-84bb-43cd-92c5-2c9412012a2e
+
+	/// Share of LY final that was booked at this date
+	measure 'Booking Maturity LY %' = DIVIDE ( [OTB Pax LY], [Final Pax LY] )
+		formatString: 0%
+		displayFolder: 6 Outlook
+		lineageTag: def0cf32-655c-43fe-ab3e-ffb44bc76b90
+
+	/// Indicative: Y OTB + LY remaining pickup x seat change, capped at capacity (route x month grain)
+	measure 'Proj Pax Y' =
+			SUMX (
+			    CROSSJOIN ( VALUES ( DimRoute[Route] ), VALUES ( DimMonth[Month] ) ),
+			    VAR _y = [OTB Pax Y]
+			    VAR _ly = [OTB Pax LY]
+			    VAR _fin = [Final Pax LY]
+			    VAR _cap = [Seats Y]
+			    VAR _capRatio = DIVIDE ( _cap, [Seats LY] )
+			    RETURN MIN ( _y + ( _fin - _ly ) * _capRatio, _cap )
+			)
+		formatString: #,0
+		displayFolder: 6 Outlook
+		lineageTag: 0ca286cd-1e3b-4e3d-bcaf-d9f08b7d5f15
+
+	/// Indicative: remaining pickup priced at LY remaining-pickup yield
+	measure 'Proj Rev Y' =
+			SUMX (
+			    CROSSJOIN ( VALUES ( DimRoute[Route] ), VALUES ( DimMonth[Month] ) ),
+			    VAR _y = [OTB Pax Y]
+			    VAR _ly = [OTB Pax LY]
+			    VAR _fin = [Final Pax LY]
+			    VAR _cap = [Seats Y]
+			    VAR _proj = MIN ( _y + ( _fin - _ly ) * DIVIDE ( _cap, [Seats LY] ), _cap )
+			    VAR _remYield = DIVIDE ( [Final Rev LY] - [OTB Rev LY], _fin - _ly )
+			    RETURN [OTB Rev Y] + ( _proj - _y ) * _remYield
+			)
+		formatString: €#,0
+		displayFolder: 6 Outlook
+		lineageTag: ba262019-d850-4fc5-aa04-bf7d84d53293
+
+	measure 'Proj Pax vs LY %' = DIVIDE ( [Proj Pax Y] - [Final Pax LY], [Final Pax LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 6 Outlook
+		lineageTag: 2c4fb6c9-a171-4bf9-b4c6-8d9101d010ef
+
+	measure 'Proj LF Y' = DIVIDE ( [Proj Pax Y], [Seats Y] )
+		formatString: 0.0%
+		displayFolder: 6 Outlook
+		lineageTag: d43290f0-8ae3-4feb-a6c1-74d007489c21
+
+	measure 'Proj Rev vs LY %' = DIVIDE ( [Proj Rev Y] - [Final Rev LY], [Final Rev LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 6 Outlook
+		lineageTag: 0da0dd21-dee1-41e8-9956-3ba9de2320c2
+
+	/// Projected revenue if 80% of the base remaining pickup arrives
+	measure 'Proj Rev 80% pickup' =
+			SUMX (
+			    CROSSJOIN ( VALUES ( DimRoute[Route] ), VALUES ( DimMonth[Month] ) ),
+			    VAR _y = [OTB Pax Y]
+			    VAR _ly = [OTB Pax LY]
+			    VAR _fin = [Final Pax LY]
+			    VAR _cap = [Seats Y]
+			    VAR _proj = MIN ( _y + ( _fin - _ly ) * DIVIDE ( _cap, [Seats LY] ) * 0.80, _cap )
+			    VAR _remYield = DIVIDE ( [Final Rev LY] - [OTB Rev LY], _fin - _ly )
+			    RETURN [OTB Rev Y] + ( _proj - _y ) * _remYield
+			)
+		formatString: €#,0
+		displayFolder: 6 Outlook
+		lineageTag: 15fba0db-d1c0-4e1a-80ba-d09e9520ae70
+
+	measure 'Proj Rev 80% vs LY %' = DIVIDE ( [Proj Rev 80% pickup] - [Final Rev LY], [Final Rev LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 6 Outlook
+		lineageTag: e69c9e08-0363-4773-b102-d05519b55519
+
+	/// Projected revenue if 94% of the base remaining pickup arrives
+	measure 'Proj Rev 94% pickup' =
+			SUMX (
+			    CROSSJOIN ( VALUES ( DimRoute[Route] ), VALUES ( DimMonth[Month] ) ),
+			    VAR _y = [OTB Pax Y]
+			    VAR _ly = [OTB Pax LY]
+			    VAR _fin = [Final Pax LY]
+			    VAR _cap = [Seats Y]
+			    VAR _proj = MIN ( _y + ( _fin - _ly ) * DIVIDE ( _cap, [Seats LY] ) * 0.94, _cap )
+			    VAR _remYield = DIVIDE ( [Final Rev LY] - [OTB Rev LY], _fin - _ly )
+			    RETURN [OTB Rev Y] + ( _proj - _y ) * _remYield
+			)
+		formatString: €#,0
+		displayFolder: 6 Outlook
+		lineageTag: 2d89e7cc-9eb0-4412-87a5-81f4086a108f
+
+	measure 'Proj Rev 94% vs LY %' = DIVIDE ( [Proj Rev 94% pickup] - [Final Rev LY], [Final Rev LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 6 Outlook
+		lineageTag: bd181dde-4192-4ea0-a985-725d15bfdb79
+
+	/// Projected revenue if 113.5% of the base remaining pickup arrives
+	measure 'Proj Rev 113.5% pickup' =
+			SUMX (
+			    CROSSJOIN ( VALUES ( DimRoute[Route] ), VALUES ( DimMonth[Month] ) ),
+			    VAR _y = [OTB Pax Y]
+			    VAR _ly = [OTB Pax LY]
+			    VAR _fin = [Final Pax LY]
+			    VAR _cap = [Seats Y]
+			    VAR _proj = MIN ( _y + ( _fin - _ly ) * DIVIDE ( _cap, [Seats LY] ) * 1.135, _cap )
+			    VAR _remYield = DIVIDE ( [Final Rev LY] - [OTB Rev LY], _fin - _ly )
+			    RETURN [OTB Rev Y] + ( _proj - _y ) * _remYield
+			)
+		formatString: €#,0
+		displayFolder: 6 Outlook
+		lineageTag: 506733b0-f154-4dea-b573-41d477d5da97
+
+	measure 'Proj Rev 113.5% vs LY %' = DIVIDE ( [Proj Rev 113.5% pickup] - [Final Rev LY], [Final Rev LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 6 Outlook
+		lineageTag: 16c7237a-eeb9-4672-9388-4c421bb716f6
+
+	/// Red = act now, Amber = watch, Green = on track
+	measure Signal =
+			VAR _gap = [Gap Pax vs Seats pp]
+			VAR _p7 = COALESCE ( [Pace 7d YoY %], 0 )
+			VAR _p30 = COALESCE ( [Pace 30d YoY %], 0 )
+			RETURN
+			    IF (
+			        ISBLANK ( [OTB Pax Y] ), BLANK (),
+			        SWITCH (
+			            TRUE (),
+			            _gap < 0 || ( _p7 < 0 && _p30 < 0 ), "Red",
+			            _gap > 0 && _p7 >= 0 && _p30 >= 0 && [Yield YoY %] >= -0.03, "Green",
+			            "Amber"
+			        )
+			    )
+		displayFolder: 7 Signal
+		lineageTag: b7753fb8-da41-4d69-8a14-b9c9a18a8de2
+
+	/// Used for conditional formatting
+	measure 'Signal Color' = SWITCH ( [Signal], "Red", "#D64545", "Amber", "#E8A33D", "Green", "#2E9E6B" )
+		displayFolder: 7 Signal
+		lineageTag: b059950d-736f-471b-b8b6-89b5c3ce10c2
+
+	/// Sort key: worst first
+	measure 'Signal Rank' = SWITCH ( [Signal], "Red", 1, "Amber", 2, "Green", 3 )
+		formatString: 0
+		displayFolder: 7 Signal
+		lineageTag: c9a40f9d-37fa-4fa1-b6c0-5a0dcffd3445
+
+	/// Market positioning: 30-day pace vs yield (like-for-like)
+	measure Quadrant =
+			SWITCH (
+			    TRUE (),
+			    [Pace 30d YoY %] >= 0 && [Yield YoY %] >= 0, "Pace and yield up",
+			    [Pace 30d YoY %] >= 0, "Pace up, yield down",
+			    [Yield YoY %] >= 0, "Yield up, pace down",
+			    "Pace and yield down"
+			)
+		displayFolder: 7 Signal
+		lineageTag: 3a6dcbe8-e067-48c0-b99c-c0850289d776
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Dummy = text], {}),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Dummy"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,32 @@
+table DimMonth
+	lineageTag: 9314a113-146c-42e4-be5d-4013fdc052d6
+
+	column Month
+		dataType: string
+		lineageTag: 98adbf20-add8-4e93-9e55-8867aae39f07
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthSort
+		dataType: int64
+		isHidden
+		lineageTag: bc55ef79-4d0b-442e-a003-5935cde7348e
+		summarizeBy: none
+		sourceColumn: MonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMonth = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Month = text, MonthSort = Int64.Type],
+				        {{"M1", 1}, {"M2", 2}, {"M3", 3}, {"M4", 4}, {"M5", 5}, {"M6", 6}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

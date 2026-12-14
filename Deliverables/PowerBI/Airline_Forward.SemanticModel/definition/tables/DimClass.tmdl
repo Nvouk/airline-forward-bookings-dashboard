@@ -1,0 +1,56 @@
+table DimClass
+	lineageTag: 50218ab4-d9c6-4e74-9a65-22bca7ee23bd
+
+	column Class
+		dataType: string
+		lineageTag: 81ce8bc7-0728-484d-a934-2829512366f5
+		summarizeBy: none
+		sourceColumn: Class
+		sortByColumn: ClassNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Class Category'
+		dataType: string
+		lineageTag: f8a6da59-943b-4102-8a66-19e187b3b908
+		summarizeBy: none
+		sourceColumn: Class Category
+		sortByColumn: CategorySort
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClassNo
+		dataType: int64
+		isHidden
+		lineageTag: ef23a341-30f4-4e83-8bb2-597cfdc18761
+		summarizeBy: none
+		sourceColumn: ClassNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategorySort
+		dataType: int64
+		isHidden
+		lineageTag: 76b4a2ee-bcef-4839-afac-885cfe70658b
+		summarizeBy: none
+		sourceColumn: CategorySort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimClass = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "Dataset 3_Bookings per class.xlsx"), null, true),
+				    Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"Class", "Class Category"}),
+				    Distinct = Table.Distinct(Selected),
+				    ClassNo = Table.AddColumn(Distinct, "ClassNo", each Number.FromText(Text.Middle([Class], 1)), Int64.Type),
+				    CatSort = Table.AddColumn(ClassNo, "CategorySort", each List.PositionOf({"Business", "Hi Eco", "Mid Eco", "Lo Eco", "Special", "Groups"}, [Class Category]) + 1, Int64.Type),
+				    Typed = Table.TransformColumnTypes(CatSort, {{"Class", type text}, {"Class Category", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

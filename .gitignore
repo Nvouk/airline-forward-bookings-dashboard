@@ -1,0 +1,10 @@
+# Power BI: machine-specific settings and cached data
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Python / Node
+__pycache__/
+node_modules/
+
+# Office lock files
+~$*

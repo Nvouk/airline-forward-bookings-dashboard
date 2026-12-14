@@ -1,0 +1,274 @@
+table _Display2
+	lineageTag: c4421799-6d27-5f4c-8052-678e5416dec3
+
+	measure 'Break-even pickup' =
+			VAR _t =
+			    ADDCOLUMNS (
+			        CROSSJOIN ( VALUES ( DimRoute[Route] ), VALUES ( DimMonth[Month] ) ),
+			        "@y", [OTB Pax Y], "@ly", [OTB Pax LY], "@fin", [Final Pax LY], "@cap", [Seats Y], "@capl", [Seats LY],
+			        "@rev", [OTB Rev Y], "@fr", [Final Rev LY], "@lr", [OTB Rev LY]
+			    )
+			VAR _target = [Final Rev LY]
+			VAR _g =
+			    ADDCOLUMNS (
+			        GENERATESERIES ( 0, 2, 0.005 ),
+			        "@r",
+			            VAR _f = [Value]
+			            RETURN
+			                SUMX (
+			                    _t,
+			                    VAR _rem = [@fin] - [@ly]
+			                    VAR _proj = MIN ( [@y] + _rem * DIVIDE ( [@cap], [@capl] ) * _f, [@cap] )
+			                    RETURN [@rev] + ( _proj - [@y] ) * DIVIDE ( [@fr] - [@lr], _rem )
+			                )
+			    )
+			VAR _below = FILTER ( _g, [@r] < _target )
+			VAR _above = FILTER ( _g, [@r] >= _target )
+			VAR _f0 = MAXX ( _below, [Value] )
+			VAR _f1 = MINX ( _above, [Value] )
+			VAR _r0 = MAXX ( _below, [@r] )
+			VAR _r1 = MINX ( _above, [@r] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _target ) && COUNTROWS ( _below ) > 0 && COUNTROWS ( _above ) > 0,
+			        _f0 + DIVIDE ( _target - _r0, _r1 - _r0 ) * ( _f1 - _f0 )
+			    )
+		formatString: 0.0%
+		displayFolder: 9 Display page 2
+		lineageTag: 10d04607-f993-5341-be94-0e99b160dea2
+
+	measure 'Card RevChg' = VAR _v = [Rev change] RETURN IF ( ISBLANK ( _v ), "n/a", IF ( _v < 0, "-€", "+€" ) & SWITCH ( TRUE (), ABS ( _v ) >= 100000, FORMAT ( ABS ( _v ) / 1000000, "0.0" ) & "M", ABS ( _v ) >= 10000, FORMAT ( ABS ( _v ) / 1000, "0" ) & "k", FORMAT ( ABS ( _v ), "#,0" ) ) )
+		displayFolder: 9 Display page 2
+		lineageTag: 6a06feb2-4ff6-5017-9fd7-d97d91cb4755
+
+	measure 'Chg RevChg' = FORMAT ( [OTB Rev YoY %], "+0.0%;-0.0%;0.0%" ) & " on the books"
+		displayFolder: 9 Display page 2
+		lineageTag: 6b09253e-ed68-5789-9c87-4d6961c0a0cf
+
+	measure 'Note RevChg' = "vs LY"
+		displayFolder: 9 Display page 2
+		lineageTag: 9f0652a2-6450-565a-9249-d591ecb40aab
+
+	measure 'Col RevChg' = IF ( ISBLANK ( [Rev change] ), "#6B7785", IF ( [Rev change] < 0, "#D64545", "#2E9E6B" ) )
+		displayFolder: 9 Display page 2
+		lineageTag: cd8b7900-7f1e-5901-8e56-09ca4f442048
+
+	measure 'Card Vol' = VAR _v = [Rev change: volume] RETURN IF ( ISBLANK ( _v ), "n/a", IF ( _v < 0, "-€", "+€" ) & SWITCH ( TRUE (), ABS ( _v ) >= 100000, FORMAT ( ABS ( _v ) / 1000000, "0.0" ) & "M", ABS ( _v ) >= 10000, FORMAT ( ABS ( _v ) / 1000, "0" ) & "k", FORMAT ( ABS ( _v ), "#,0" ) ) )
+		displayFolder: 9 Display page 2
+		lineageTag: ff788a2d-f033-57b7-ab0d-5d869f1a83f2
+
+	measure 'Chg Vol' = IF ( [Rev change] = 0, "", FORMAT ( DIVIDE ( [Rev change: volume], [Rev change] ), "0%" ) & " of the change" )
+		displayFolder: 9 Display page 2
+		lineageTag: 86028de2-08fe-5e96-a008-8a0c991708a4
+
+	measure 'Note Vol' = "at LY yield"
+		displayFolder: 9 Display page 2
+		lineageTag: f076a56e-ccba-5a49-a4ed-4a85daeee48f
+
+	measure 'Card Price' = VAR _v = [Rev change: price] RETURN IF ( ISBLANK ( _v ), "n/a", IF ( _v < 0, "-€", "+€" ) & SWITCH ( TRUE (), ABS ( _v ) >= 100000, FORMAT ( ABS ( _v ) / 1000000, "0.0" ) & "M", ABS ( _v ) >= 10000, FORMAT ( ABS ( _v ) / 1000, "0" ) & "k", FORMAT ( ABS ( _v ), "#,0" ) ) )
+		displayFolder: 9 Display page 2
+		lineageTag: 48d1e59b-0eaa-59fe-a2f4-8240d151e5ad
+
+	measure 'Chg Price' = IF ( [Rev change] = 0, "", FORMAT ( DIVIDE ( [Rev change: price], [Rev change] ), "0%" ) & " of the change" )
+		displayFolder: 9 Display page 2
+		lineageTag: c9c116b7-daec-5d1b-8c93-cf44ae3c41bd
+
+	measure 'Note Price' = "yield"
+		displayFolder: 9 Display page 2
+		lineageTag: b98b2c52-87aa-539a-b8ba-feb788d2942d
+
+	measure 'Card PYield' = "€" & FORMAT ( [Pickup Yield 30d Y], "0.0" )
+		displayFolder: 9 Display page 2
+		lineageTag: 40deba32-0b5f-5fcf-8361-257876090b67
+
+	measure 'Chg PYield' = FORMAT ( [Pickup Yield 30d YoY %], "+0.0%;-0.0%;0.0%" ) & " vs LY"
+		displayFolder: 9 Display page 2
+		lineageTag: 1871e453-8f52-5c06-ba61-f65af72899e5
+
+	measure 'Note PYield' = "new bookings"
+		displayFolder: 9 Display page 2
+		lineageTag: d283e78c-a5a1-5851-bef0-0518e51c94d6
+
+	measure 'Card Grp' = VAR _v = COALESCE ( [Group Pax OTB Y], 0 ) RETURN IF ( ISBLANK ( _v ), "n/a", SWITCH ( TRUE (), ABS ( _v ) >= 1000000, FORMAT ( _v / 1000000, "0.00" ) & "M", ABS ( _v ) >= 10000, FORMAT ( _v / 1000, "0" ) & "k", FORMAT ( _v, "#,0" ) ) )
+		displayFolder: 9 Display page 2
+		lineageTag: 9db3e0d9-1427-5485-9149-81f14f939b7c
+
+	measure 'Chg Grp' = FORMAT ( COALESCE ( [Group Share OTB %], 0 ), "0%" ) & " of the book"
+		displayFolder: 9 Display page 2
+		lineageTag: 74c1ea61-ad98-5096-827b-0f0b07895424
+
+	measure 'Note Grp' = "exposure"
+		displayFolder: 9 Display page 2
+		lineageTag: 4decc5d9-47a8-5759-8fe5-3b687be47457
+
+	measure 'Card Mat' = FORMAT ( [Booking Maturity LY %], "0%" )
+		displayFolder: 9 Display page 2
+		lineageTag: e8e095b9-356e-5704-a419-6886e918f7c6
+
+	measure 'Chg Mat' = "of LY final"
+		displayFolder: 9 Display page 2
+		lineageTag: 92f181c5-b409-5e88-a411-baba9b9f3cb1
+
+	measure 'Note Mat' = FORMAT ( 1 - [Booking Maturity LY %], "0%" ) & " to come"
+		displayFolder: 9 Display page 2
+		lineageTag: d322ea58-7b01-50a9-a497-8fb9f0910cb5
+
+	measure 'Card PLF' = FORMAT ( [Proj LF Y], "0.0%" )
+		displayFolder: 9 Display page 2
+		lineageTag: ad57af58-5f54-5a70-bd43-b8c867b86bb8
+
+	measure 'Chg PLF' = FORMAT ( ( [Proj LF Y] - [Final LF LY] ) * 100, "+0.0;-0.0;0.0" ) & " pp vs LY final"
+		displayFolder: 9 Display page 2
+		lineageTag: bbad0c7f-6712-5cdd-b14c-cc00f28390a7
+
+	measure 'Note PLF' = "base case"
+		displayFolder: 9 Display page 2
+		lineageTag: b81c9404-0565-5ef0-b2ca-cfc1a1b2a6d0
+
+	measure 'Card BE' = VAR _v = [Break-even pickup] RETURN IF ( ISBLANK ( _v ), "n/a", FORMAT ( _v, "0%" ) )
+		displayFolder: 9 Display page 2
+		lineageTag: f70d2e6d-f831-500a-8133-f8198daea649
+
+	measure 'Chg BE' = "of base pickup"
+		displayFolder: 9 Display page 2
+		lineageTag: ba3495ec-2d8e-5566-9dc0-dfaecfaba7f1
+
+	measure 'Note BE' = "to match LY rev"
+		displayFolder: 9 Display page 2
+		lineageTag: 39b289e9-a204-5773-9192-e0f7d850a977
+
+	measure 'Other k' = DIVIDE ( [Other Pax OTB Y], 1000 )
+		formatString: 0.0
+		displayFolder: 9 Display page 2
+		lineageTag: 38bc5e96-cc09-5e36-876c-54773cc2d1e2
+
+	measure 'Groups k' = DIVIDE ( [Group Pax OTB Y], 1000 )
+		formatString: 0.0
+		displayFolder: 9 Display page 2
+		lineageTag: 03c27f80-cd78-500a-b08a-c34de800a5ae
+
+	measure 'Label room' = IF ( NOT ISBLANK ( [OTB Pax Y] ), MAXX ( ALLSELECTED ( DimRoute[Market] ), [OTB Pax Y] ) / 1000 * 0.2 )
+		formatString: 0.0
+		displayFolder: 9 Display page 2
+		lineageTag: 2fca480b-4a8a-5f59-89bd-ca28734608a5
+
+	measure 'Group Label' = IF ( NOT ISBLANK ( [OTB Pax Y] ), "groups " & FORMAT ( COALESCE ( [Group Share OTB %], 0 ), "0%" ) )
+		displayFolder: 9 Display page 2
+		lineageTag: 83a0f5b0-ccec-59ed-b414-8e36c07282b5
+
+	measure 'Group axis max' = MAXX ( ALLSELECTED ( DimRoute[Market] ), [OTB Pax Y] ) / 1000 * 1.2
+		formatString: 0
+		displayFolder: 9 Display page 2
+		lineageTag: 023cf961-011c-5f8a-b837-f1dc85cfc888
+
+	measure 'Mix Pax' =
+			VAR _yr = IF ( SELECTEDVALUE ( MixRow[Period] ) = "LY", "Y-1", "Y" )
+			RETURN
+			    SWITCH (
+			        SELECTEDVALUE ( MixRow[Segment] ),
+			        "T", CALCULATE ( [Class Pax], FactClassBookings[Year] = _yr ),
+			        "Dom", CALCULATE ( [Class Pax], FactClassBookings[Year] = _yr, KEEPFILTERS ( DimRoute[Dom/Int] = "Dom" ) ),
+			        "Int", CALCULATE ( [Class Pax], FactClassBookings[Year] = _yr, KEEPFILTERS ( DimRoute[Dom/Int] = "Int" ) )
+			    )
+		formatString: #,0
+		displayFolder: 9 Display page 2
+		lineageTag: b2771165-1253-5ff4-9ed0-7e428829b51f
+
+	measure 'Mix Share' = DIVIDE ( [Mix Pax], CALCULATE ( [Mix Pax], ALL ( DimClass ) ) )
+		formatString: 0%
+		displayFolder: 9 Display page 2
+		lineageTag: cfb5f1c7-416e-59c4-8476-ebbfdde04e69
+
+	measure 'Mix Label' = IF ( [Mix Share] >= 0.06, FORMAT ( [Mix Share], "0%" ), "" )
+		displayFolder: 9 Display page 2
+		lineageTag: 4988e3b5-a886-5965-9dc9-8c784f878f0f
+
+	measure 'Conn LY' = [Connected Share LY Final %]
+		formatString: 0%
+		displayFolder: 9 Display page 2
+		lineageTag: bf32d32d-06aa-5931-93c0-d385d15da42f
+
+	measure 'Conn Y' = [Connected Share Y %]
+		formatString: "    "0%
+		displayFolder: 9 Display page 2
+		lineageTag: 4d97e2b3-faa8-5d75-8bfa-200637e2cec6
+
+	measure 'Conn link' = [Connected Share LY Final %]
+		formatString: 0%
+		displayFolder: 9 Display page 2
+		lineageTag: dd10632d-590e-5420-860a-bb37bd2cbcbf
+
+	measure 'Conn axis max' = MAXX ( ALLSELECTED ( DimRoute[Market] ), MAX ( [Connected Share LY Final %], [Connected Share Y %] ) ) * 1.2
+		formatString: 0%
+		displayFolder: 9 Display page 2
+		lineageTag: 467cf16a-224f-5a8b-bd16-c02fb5ac8d82
+
+	measure 'R link' = [Proj Rev 80% vs LY %]
+		formatString: +0%;-0%;0%
+		displayFolder: 9 Display page 2
+		lineageTag: e04dd298-db16-5e5c-8c47-12fc410c1594
+
+	measure 'R 80' = [Proj Rev 80% vs LY %]
+		formatString: +0%;-0%;0%
+		displayFolder: 9 Display page 2
+		lineageTag: 41d3c34a-2ada-5ea4-b186-922ff9aa3e7a
+
+	measure 'R 94' = [Proj Rev 94% vs LY %]
+		formatString: +0%;-0%;0%
+		displayFolder: 9 Display page 2
+		lineageTag: 7df6a982-68af-5138-a864-b92a7f1f7fe3
+
+	measure 'R base' = [Proj Rev vs LY %]
+		formatString: +0%;-0%;0%
+		displayFolder: 9 Display page 2
+		lineageTag: 8641a462-2ea7-5094-a3af-214091e2ed7b
+
+	measure 'R 113' = [Proj Rev 113.5% vs LY %]
+		formatString: +0%;-0%;0%
+		displayFolder: 9 Display page 2
+		lineageTag: fe79430b-8758-5119-b075-34a60342eaec
+
+	measure 'R Label' = VAR _v = ROUND ( [Proj Rev vs LY %], 2 ) RETURN IF ( NOT ISBLANK ( [Proj Rev vs LY %] ), "    base " & FORMAT ( _v, "+0%;-0%;0%" ) )
+		displayFolder: 9 Display page 2
+		lineageTag: 5a630fc6-fe19-5bf0-a6e5-b7f17e347b7b
+
+	measure 'R min' = MIN ( -0.05, MINX ( ALLSELECTED ( DimRoute[Market] ), [Proj Rev 80% vs LY %] ) - 0.05 )
+		formatString: 0%
+		displayFolder: 9 Display page 2
+		lineageTag: 608d0a2f-61be-5723-9bee-c2a313d34d42
+
+	measure 'R max' = MAX ( 0.1, MAXX ( ALLSELECTED ( DimRoute[Market] ), [Proj Rev 113.5% vs LY %] ) + 0.18 )
+		formatString: 0%
+		displayFolder: 9 Display page 2
+		lineageTag: f845f783-02c9-524d-80c4-9e76a7718e72
+
+	measure 'W ProjPax' = ROUND ( [Proj Pax vs LY %], 2 )
+		formatString: +0%;-0%;0%
+		displayFolder: 9 Display page 2
+		lineageTag: 72a72f32-3c5e-5624-91d6-3783cd8a85b8
+
+	measure 'W ProjLF' = [Proj LF Y]
+		formatString: 0%
+		displayFolder: 9 Display page 2
+		lineageTag: c7239cba-749f-5b11-996b-86b64c4c7e75
+
+	measure 'Col ProjPax' = IF ( ISBLANK ( [Proj Pax vs LY %] ), "#6B7785", IF ( [Proj Pax vs LY %] < 0, "#D64545", "#2E9E6B" ) )
+		displayFolder: 9 Display page 2
+		lineageTag: 04b9e924-743c-5d5d-8796-95a9298279db
+
+	measure 'Route Sort' = [Signal Rank] * 1000 + [Proj Rev vs LY %]
+		formatString: 0
+		displayFolder: 9 Display page 2
+		lineageTag: 18e2c7f8-365c-5cb8-95d7-8388cb254ca8
+
+	partition _Display2 = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Dummy = text], {}),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Dummy"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

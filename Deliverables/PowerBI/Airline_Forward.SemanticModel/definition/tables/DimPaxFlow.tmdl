@@ -1,0 +1,53 @@
+table DimPaxFlow
+	lineageTag: 12520448-8f78-43ba-aaaa-b67592401037
+
+	column 'Pax Flow'
+		dataType: string
+		lineageTag: 8bf92595-984f-48ad-a573-6e1fc761ad08
+		summarizeBy: none
+		sourceColumn: Pax Flow
+		sortByColumn: FlowSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pax Flow Desc'
+		dataType: string
+		lineageTag: 275acfd5-2b35-419d-861a-e9f91b2b469e
+		summarizeBy: none
+		sourceColumn: Pax Flow Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pax Type'
+		dataType: string
+		lineageTag: 5aadf8da-d5c6-4802-9fb9-c15a9c8ae343
+		summarizeBy: none
+		sourceColumn: Pax Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column FlowSort
+		dataType: int64
+		isHidden
+		lineageTag: 43e17221-2a83-4279-9698-58ec9b064ac5
+		summarizeBy: none
+		sourceColumn: FlowSort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPaxFlow = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Pax Flow" = text, #"Pax Flow Desc" = text, #"Pax Type" = text, FlowSort = Int64.Type], {
+				        {"D", "Domestic direct", "Direct", 1},
+				        {"DD", "Domestic-Domestic connection", "Connected", 2},
+				        {"DI", "Domestic-International connection", "Connected", 3},
+				        {"ID", "International-Domestic connection", "Connected", 4},
+				        {"I", "International direct", "Direct", 5},
+				        {"II", "International-International connection", "Connected", 6}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
